@@ -1,1 +1,157 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Cinnabon Egypt 3D concept</title><p>An unofficial concept. The site is being built.</p></html>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roll your own Cinnabon | Cinnabon Egypt, a 3D concept</title>
+<meta name="description" content="Roll the dough, bake it and pour the frosting by scrolling. An unofficial 3D concept for Cinnabon Egypt, in English and Arabic.">
+<meta name="theme-color" content="#65cbc9">
+<meta property="og:title" content="Roll your own Cinnabon">
+<meta property="og:description" content="An unofficial 3D concept for Cinnabon Egypt. Scroll to roll, bake and frost.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://alaayasser956-dev.github.io/cinnabon-egypt-3d/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icon.png" type="image/png">
+<script>document.documentElement.classList.add('js');</script>
+  <script type="module" crossorigin src="./assets/index-MA5ASrNT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CYZVP8St.css">
+</head>
+<body>
+<a class="skip" href="#flavours" data-t="skip">Skip to the flavours</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="wordmark" href="#top" aria-label="Cinnabon Egypt concept, back to the top" data-t-label="home"><span data-t="brand">Cinnabon</span><small data-t="concept">Unofficial concept</small></a>
+  <nav aria-label="Sections" data-t-label="nav">
+    <a href="#flavours" data-t="navFlavours">Flavours</a>
+    <a href="#drinks" data-t="navDrinks">Drinks</a>
+    <a href="#box" data-t="navBox">Boxes</a>
+  </nav>
+  <button type="button" class="lang" id="lang" lang="ar">عربي</button>
+</header>
+
+<main id="top">
+  <section class="scene hero" data-scene="hero">
+    <div class="pin">
+      <img class="still" src="./still.jpg" width="1200" height="900" alt="A Cinnabon roll under cream cheese frosting">
+      <div class="hero-copy">
+        <h1 data-t="h1">Roll your own Cinnabon</h1>
+        <p class="lede" data-t="lede">Scroll to roll the dough, bake it and pour the frosting.</p>
+        <div class="actions">
+          <a class="btn primary" href="#make" data-t="start">Start rolling</a>
+          <a class="btn ghost" data-store href="https://cinnabon.store/en/" data-t="order">Order from the store</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="make" id="make" data-scene="make" aria-label="How a roll is made" data-t-label="makeLabel">
+    <div class="pin">
+      <div class="steps">
+        <article class="step" data-step="0"><h2 data-t="s0h">It starts as a ribbon</h2><p data-t="s0p">Warm dough, stretched into one long strip. Every layer you will eat is in it.</p></article>
+        <article class="step" data-step="1"><h2 data-t="s1h">Makara, edge to edge</h2><p data-t="s1p">Makara® is Cinnabon’s own cinnamon. It covers the strip before anyone starts rolling.</p></article>
+        <article class="step" data-step="2"><h2 data-t="s2h">Now you roll it</h2><p data-t="s2p">Scroll down to roll it up. Scroll back to undo it.</p></article>
+        <article class="step" data-step="3"><h2 data-t="s3h">Into the oven</h2><p data-t="s3p">The dough swells, the layers press together and the top turns gold.</p></article>
+        <article class="step" data-step="4"><h2 data-t="s4h">Pour while it’s hot</h2><p data-t="s4p">Signature cream cheese frosting finds the grooves, then runs down the sides.</p></article>
+      </div>
+      <ol class="stepnav" id="stepnav">
+        <li><button type="button" data-go="0" data-t="n0">Dough</button></li>
+        <li><button type="button" data-go="1" data-t="n1">Makara</button></li>
+        <li><button type="button" data-go="2" data-t="n2">Roll</button></li>
+        <li><button type="button" data-go="3" data-t="n3">Bake</button></li>
+        <li><button type="button" data-go="4" data-t="n4">Frost</button></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="scene flavours" id="flavours" data-scene="flavours">
+    <div class="pin">
+      <div class="side">
+        <h2 data-t="flavH">Five ways to finish it</h2>
+        <div class="flavour-list" role="radiogroup" aria-label="Flavour" data-t-label="flavLabel" id="flavourList">
+          <label><input type="radio" name="flavour" value="classic" checked><span class="name" data-t="classic">Cinnabon</span><span class="price" data-price="139">139 EGP</span></label>
+          <label><input type="radio" name="flavour" value="choco"><span class="name" data-t="choco">Chocobon</span><span class="price" data-price="159">159 EGP</span></label>
+          <label><input type="radio" name="flavour" value="caramel"><span class="name" data-t="caramel">Caramel</span><span class="price" data-price="159">159 EGP</span></label>
+          <label><input type="radio" name="flavour" value="pecan"><span class="name" data-t="pecan">Caramel Pecanbon</span><span class="price" data-price="189">189 EGP</span></label>
+          <label><input type="radio" name="flavour" value="chocopecan"><span class="name" data-t="chocopecan">Choco-Pecanbon</span><span class="price" data-price="189">189 EGP</span></label>
+        </div>
+        <p class="note" id="flavourNote" aria-live="polite" data-t="classicD">Makara® cinnamon inside, cream cheese frosting on top.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene sizes" id="sizes" data-scene="sizes">
+    <div class="pin">
+      <h2 data-t="sizeH">One bite or the whole roll</h2>
+      <ul class="size-list" id="sizeList">
+        <li><h3 data-t="classic">Cinnabon</h3><p><span data-t="size0">The full roll</span> <b class="price" data-price="139">139 EGP</b></p></li>
+        <li><h3 data-t="minibon">Minibon</h3><p><span data-t="size1">A smaller roll</span> <b class="price" data-price="99">99 EGP</b></p></li>
+        <li><h3 data-t="bonbites">BonBites</h3><p><span data-t="size2">Four small bons</span> <b class="price" data-price="95">95 EGP</b></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="scene drinks" id="drinks" data-scene="drinks">
+    <div class="pin">
+      <div class="side">
+        <h2 data-t="drinkH">Pour something beside it</h2>
+        <div class="menus">
+          <fieldset id="hotList"><legend data-t="hot">Hot</legend>
+            <label><input type="radio" name="hot" value="makara" checked><span class="name" data-t="makara">Makara Latte</span><span class="price" data-price="95">95 EGP</span></label>
+            <label><input type="radio" name="hot" value="hotchoc"><span class="name" data-t="hotchoc">Signature Hot Chocolate</span><span class="price" data-price="105">105 EGP</span></label>
+            <label><input type="radio" name="hot" value="rolllatte"><span class="name" data-t="rolllatte">Cinnamon Roll Latte</span><span class="price" data-price="105">105 EGP</span></label>
+            <label><input type="radio" name="hot" value="mocha"><span class="name" data-t="mocha">Mocha</span><span class="price" data-price="100">100 EGP</span></label>
+            <label><input type="radio" name="hot" value="americano"><span class="name" data-t="americano">Americano</span><span class="price" data-price="70">70 EGP</span></label>
+          </fieldset>
+          <fieldset id="coldList"><legend data-t="cold">Iced</legend>
+            <label><input type="radio" name="cold" value="chcaramel" checked><span class="name" data-t="chcaramel">Chillatta Caramel</span><span class="price" data-price="110">110 EGP</span></label>
+            <label><input type="radio" name="cold" value="chstraw"><span class="name" data-t="chstraw">Chillatta Strawberry</span><span class="price" data-price="110">110 EGP</span></label>
+            <label><input type="radio" name="cold" value="chcapp"><span class="name" data-t="chcapp">Chillatta Cappuccino</span><span class="price" data-price="110">110 EGP</span></label>
+            <label><input type="radio" name="cold" value="chcookies"><span class="name" data-t="chcookies">Chillatta Cookies &amp; Cream</span><span class="price" data-price="110">110 EGP</span></label>
+            <label><input type="radio" name="cold" value="icedchoc"><span class="name" data-t="icedchoc">Signature Iced Chocolate</span><span class="price" data-price="100">100 EGP</span></label>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene box" id="box" data-scene="box">
+    <div class="pin">
+      <div class="side">
+        <h2 data-t="boxH">Fill a box to share</h2>
+        <fieldset class="count"><legend data-t="howMany">How many rolls</legend>
+          <label><input type="radio" name="count" value="2"><span data-num="2">2</span></label>
+          <label><input type="radio" name="count" value="4" checked><span data-num="4">4</span></label>
+          <label><input type="radio" name="count" value="6"><span data-num="6">6</span></label>
+        </fieldset>
+        <fieldset class="fill"><legend data-t="which">Which flavour</legend>
+          <label><input type="radio" name="fill" value="mixed" checked><span data-t="mixed">Mixed, with pecans</span></label>
+          <label><input type="radio" name="fill" value="classic"><span data-t="classic">Cinnabon</span></label>
+          <label><input type="radio" name="fill" value="choco"><span data-t="choco">Chocobon</span></label>
+          <label><input type="radio" name="fill" value="caramel"><span data-t="caramel">Caramel</span></label>
+          <label><input type="radio" name="fill" value="pecan"><span data-t="pecan">Caramel Pecanbon</span></label>
+          <label><input type="radio" name="fill" value="chocopecan"><span data-t="chocopecan">Choco-Pecanbon</span></label>
+        </fieldset>
+        <div class="total" aria-live="polite"><strong id="total">499 EGP</strong><span id="saving">127 EGP less than 626 EGP for the rolls one by one</span></div>
+        <a class="btn primary" data-packs href="https://cinnabon.store/en/4-value-packs" data-t="orderBox">Order on cinnabon.store</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <h2 data-t="footH">Hungry now?</h2>
+    <p class="hours"><span data-t="hours">Orders run daily from 10 AM to midnight.</span> <a href="tel:16720" data-t="call">Call 16720</a></p>
+    <ul class="links">
+      <li><a data-store href="https://cinnabon.store/en/" data-t="order">Order from the store</a></li>
+      <li><a href="https://cinnabon.store/en/content/6-stores" data-t="stores">Find a branch</a></li>
+      <li><a href="https://cinnabon.store/en/content/1-delivery" data-t="delivery">Delivery</a></li>
+      <li><a href="https://www.instagram.com/cinnabon.egypt/">Instagram</a></li>
+      <li><a href="https://www.facebook.com/cinnabon.egypt.official">Facebook</a></li>
+    </ul>
+    <p class="legal" data-t="legal">This is an unofficial design concept. It is not made or endorsed by Cinnabon, and no orders are taken here. Names and prices come from cinnabon.store, read on 24 December 2026, and may have changed.</p>
+  </div>
+</footer>
+</body>
+</html>

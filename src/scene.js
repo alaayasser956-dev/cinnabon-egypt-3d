@@ -246,7 +246,7 @@ export class Bakery {
   }
 
   resize() {
-    const w = window.innerWidth, h = window.innerHeight; this.w = w; this.h = h; this.portrait = w / h < 0.9;
+    const c = this.renderer.domElement, w = c.clientWidth || window.innerWidth, h = c.clientHeight || window.innerHeight; this.w = w; this.h = h; this.phone = w * h < window.innerWidth * window.innerHeight * 0.8;
     this.renderer.setPixelRatio(this.dpr); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.grainMat.uniforms.px.value = (h * this.dpr) / 900; this.kick();
   }
   kick() { this.awake = 1.5; }
@@ -291,9 +291,7 @@ export class Bakery {
 
     // sizes
     this.sizes.visible = s.sizes > 0.005;
-    // side by side on a wide screen, one under the other on a phone
-    const m = this.portrait, side = this.rtl ? 0.74 : -0.74;
-    this.spots = m ? [[s.rx, s.rz], [side, 0.45], [side, 3]] : [[s.rx, s.rz], [0.72, 0], [2.6, 0]];
+    this.spots = [[s.rx, s.rz], [0.72, 0], [2.6, 0]];
     if (this.sizes.visible) {
       const pop = (d) => { const t = clamp((s.sizes - d) / 0.55); return t * (1 + 0.55 * Math.sin(t * Math.PI) * (1 - t)); };
       this.mini.position.set(this.spots[1][0], 0, this.spots[1][1]); this.mini.scale.setScalar(0.66 * pop(0.1) + 1e-4); this.mini.rotation.y = this.spin;
@@ -318,9 +316,9 @@ export class Bakery {
     }
 
     // camera
-    const cam = this.camera, P = s.pitch, D = s.dist * (this.portrait ? s.mob : 1);
+    const cam = this.camera, P = s.pitch, D = s.dist * (this.phone ? s.near * lerp(1, Math.max(1, 1.62 / cam.aspect), s.sizes) : 1);
     cam.position.set(0, s.ty + Math.sin(P) * D, Math.cos(P) * D); cam.lookAt(0, s.ty, 0);
-    const sx = this.portrait ? s.mx : s.sx * (this.rtl ? -1 : 1), sy = this.portrait ? s.my : s.sy;
+    const sx = this.phone ? 0 : s.sx * (this.rtl ? -1 : 1), sy = this.phone ? s.low : s.sy;
     cam.setViewOffset(this.w, this.h, -sx * this.w, -sy * this.h, this.w, this.h);
     this.renderer.render(this.scene, cam);
   }

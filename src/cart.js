@@ -70,11 +70,11 @@ export function createCart({ words, still, lang, onOpen, onClose, onChange, onPa
       const attrs = (key, more) => ({ id: `f-${key}`, name: key, 'aria-describedby': `e-${key}`, oninput: (e) => { who[key] = e.target.value; if (tried) check(key); }, ...more });
       const form = el('form', { novalidate: true, onsubmit: (e) => { e.preventDefault(); tried = true; const bad = ['name', 'phone', 'area', 'address'].filter((k) => !check(k)); if (bad.length) document.getElementById(`f-${bad[0]}`).focus(); else go('review'); } },
         el('p', { class: 'demo' }, w.demo),
-        field('name', el('input', attrs('name', { type: 'text', autocomplete: 'given-name', 'aria-required': 'true', maxlength: '24' }))),
+        field('name', el('input', attrs('name', { type: 'text', autocomplete: 'given-name', dir: 'auto', 'aria-required': 'true', maxlength: '24' }))),
         field('phone', el('input', attrs('phone', { type: 'tel', inputmode: 'tel', autocomplete: 'tel-national', dir: 'ltr', 'aria-required': 'true' }))),
         field('area', el('select', attrs('area', { 'aria-required': 'true' }), el('option', { value: '' }, w.pick), ...AREAS.map((a) => el('option', { value: a }, w.areas[a])))),
-        field('address', el('input', attrs('address', { type: 'text', autocomplete: 'street-address', 'aria-required': 'true' }))),
-        field('notes', el('input', attrs('notes', { type: 'text' }))),
+        field('address', el('input', attrs('address', { type: 'text', autocomplete: 'street-address', dir: 'auto', 'aria-required': 'true' }))),
+        field('notes', el('input', attrs('notes', { type: 'text', dir: 'auto' }))),
         el('fieldset', { class: 'pay' }, el('legend', {}, w.pay), ...['cash', 'card'].map((p) => el('label', {}, el('input', { type: 'radio', name: 'pay', value: p, checked: who.pay === p, onchange: () => { who.pay = p; note.hidden = p !== 'card'; } }), el('span', {}, w[p])))),
         el('p', { class: 'card-note', hidden: who.pay !== 'card' }, w.cardNote),
         el('div', { class: 'cart-foot' }, totals(true), el('div', { class: 'pair' }, btn(w.back, 'ghost', () => go('cart')), btn(w.toReview, 'primary', null, 'submit'))));
@@ -107,7 +107,7 @@ export function createCart({ words, still, lang, onOpen, onClose, onChange, onPa
   function place() { onPacked(words().label(who.name.trim())); lines = {}; save(); badgeUp(); view = 'done'; draw(); focusTitle(); }
   const focusTitle = () => { body.scrollTop = dialog.scrollTop = 0; body.querySelector('#cartTitle').focus({ preventScroll: true }); };
   function go(v) { view = v; draw(); focusTitle(); }
-  function draw() { badgeUp(); if (dialog.open) body.replaceChildren(...views[view]()); }
+  function draw() { badgeUp(); dialog.dataset.view = view; if (dialog.open) body.replaceChildren(...views[view]()); }
 
   function open() { view = 'cart'; onReset(); dialog.showModal(); document.documentElement.classList.add('shopping'); onOpen(); onChange(rolls()); go('cart'); }
   function close() { dialog.close(); }

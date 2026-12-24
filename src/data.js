@@ -37,3 +37,7 @@ export const DRINKS = {
   chcookies: { price: 110, cup: 'cold', color: '#b3a79f', sauce: '#2a100a' },
   icedchoc: { price: 100, cup: 'cold', color: '#5f3320', sauce: '#2a100a' },
 };
+
+export const MINI = { classic: 99 }, BITES = { classic: 95 };
+// from cinnabon.store/en/content/1-delivery, read on 24 December 2026
+export const DELIVERY = 58, AREAS = ['cairo', 'giza', 'october', 'maadi', 'alex', 'mansoura', 'portsaid'];

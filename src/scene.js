@@ -208,8 +208,19 @@ export class Bakery {
     for (let i = 0; i < 6; i++) { const s = this.small('classic', 0.5); s.userData.t = 0; this.slots.push(s); this.box.add(s); }
     this.boxOut = new THREE.MeshPhysicalMaterial({ color: '#0a2f6b', roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.4 });
     this.boxIn = new THREE.MeshPhysicalMaterial({ color: '#fdf3e2', roughness: 0.75 });
+    this.lidAt = this.lidTo = 1;
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512; this.labelTex = new THREE.CanvasTexture(c); this.labelTex.colorSpace = THREE.SRGBColorSpace; this.labelTex.anisotropy = 4;
+    this.labelMat = new THREE.MeshStandardMaterial({ map: this.labelTex, transparent: true, roughness: 0.6 });
     this.setBox(4, 'mixed', true);
   }
+  /* write on the top of the lid */
+  setLabel(text) {
+    const c = this.labelTex.image, g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+    let size = 260; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = CREAM;
+    do { size -= 8; g.font = `400 ${size}px Lalezar, sans-serif`; } while (size > 60 && g.measureText(text).width > 940);
+    g.fillText(text, 512, 270); this.labelTex.needsUpdate = true; this.kick();
+  }
+  /* flavour: one id, 'mixed', or a list of ids to lay out in order */
   setBox(n, flavour, snap) {
     const [cols, rows] = { 2: [2, 1], 4: [2, 2], 6: [3, 2] }[n], cell = 1.24, w = cols * cell + 0.12, d = rows * cell + 0.12, h = 0.5, t = 0.05;
     if (this.boxN !== n) {
@@ -220,13 +231,13 @@ export class Bakery {
       for (const s of [-1, 1]) { wall(t, h, d + t * 2, s * (w / 2 + t / 2), h / 2, 0, this.boxOut); wall(t * 0.4, h - 0.04, d, s * (w / 2 - 0.006), h / 2, 0, this.boxIn); wall(w + t * 2, h, t, 0, h / 2, s * (d / 2 + t / 2), this.boxOut); wall(w, h - 0.04, t * 0.4, 0, h / 2, s * (d / 2 - 0.006), this.boxIn); }
       const lid = (this.lid = new THREE.Group()); lid.position.set(0, h, -d / 2 - t); this.tray.add(lid);
       wall(w + t * 2, t * 0.7, d + t * 2, 0, 0, d / 2 + t, this.boxOut, lid); wall(w, t * 0.3, d, 0, -t * 0.45, d / 2 + t, this.boxIn, lid);
-      lid.rotation.x = -1.95;
+      const label = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w * 0.86, d * 1.6), Math.min(w * 0.43, d * 0.8)), this.labelMat); label.rotation.x = -Math.PI / 2; label.position.set(0, t * 0.35 + 0.004, d / 2 + t); label.receiveShadow = true; lid.add(label);
       this.boxScale = { 2: 1.12, 4: 1, 6: 0.86 }[n];
     }
-    const mix = flavour === 'mixed' ? MIXED[n] : Array(n).fill(flavour);
+    const mix = Array.isArray(flavour) ? flavour : flavour === 'mixed' ? MIXED[n] : Array(n).fill(flavour);
     this.slots.forEach((s, i) => {
-      const on = i < n, next = mix[i];
-      s.userData.on = on; if (!on) { s.userData.t = 0; s.visible = false; return; }
+      const next = mix[i], on = i < n && !!next;
+      s.userData.on = on; if (!on) { s.userData.t = 0; s.userData.id = null; s.visible = false; return; }
       s.userData.home = [((i % cols) - (cols - 1) / 2) * cell, (Math.floor(i / cols) - (rows - 1) / 2) * cell];
       if (s.userData.id !== next || this.boxN !== n) { s.userData.t = snap ? 1 : -i * 0.09; s.userData.id = next; s.userData.f.finish(next); }
       s.rotation.y = i * 1.9;
@@ -301,8 +312,9 @@ export class Bakery {
     // box
     this.box.visible = s.box > 0.005;
     if (this.box.visible) {
+      this.lidAt = still ? this.lidTo : clamp(this.lidAt + Math.sign(this.lidTo - this.lidAt) * Math.min(Math.abs(this.lidTo - this.lidAt), dt / 1.1)); this.lid.rotation.x = -1.95 * smooth(0, 1, this.lidAt);
       const b = 1 - Math.pow(1 - s.box, 3); this.box.position.set((1 - b) * 9, 0, 0.3); this.box.scale.setScalar(this.boxScale); this.box.rotation.y = -0.42 + (1 - b) * 0.9 + (still ? 0 : Math.sin(T * 0.35) * 0.03) + this.boxTurn();
-      for (const q of this.slots) { const u = q.userData; if (!u.on) continue; if (s.box > 0.6) u.t = still ? 1 : Math.min(1, u.t + dt / 0.55); const t = clamp(u.t); q.visible = t > 0; const e = t * t; const sq = t >= 1 ? 1 : 1; q.position.set(u.home[0], 0.05 + (1 - e) * 3.4, u.home[1]); q.scale.setScalar(0.5 * sq); }
+      for (const q of this.slots) { const u = q.userData; if (!u.on) continue; if (s.box > 0.6) u.t = still ? 1 : Math.min(1, u.t + dt / 0.55); const t = clamp(u.t); q.visible = t > 0 && this.lidAt > 0.12; const e = t * t; const sq = t >= 1 ? 1 : 1; q.position.set(u.home[0], 0.05 + (1 - e) * 3.4, u.home[1]); q.scale.setScalar(0.5 * sq); }
     }
 
     // camera

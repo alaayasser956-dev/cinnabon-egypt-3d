@@ -28,3 +28,9 @@ npm run dev
 With reduced motion on, the scene steps between finished moments. Without WebGL, the page shows a still picture and keeps all its text and prices.
 
 Type: Lalezar and Alexandria, both under the SIL Open Font License. 3D: three.js.
+
+## Cart and checkout
+
+`src/cart.js` holds the cart, the delivery form and the review. It is a demo: nothing is sent, nothing is charged, and it never asks for a card number. The cart is kept in `localStorage`; delivery details stay in memory until the cart is closed. Fee and areas come from the store's delivery page (24 December 2026).
+
+`public/thumbs/` are renders of the 3D models. The photographs load from the WordPress Photo Directory (CC0) and Wikimedia Commons (CC BY 2.0); credits are in the page footer.

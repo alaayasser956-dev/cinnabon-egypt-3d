@@ -1,6 +1,7 @@
 import { Bakery } from './scene.js';
 import { FLAVOURS, PACKS } from './data.js';
 import { en, ar } from './i18n.js';
+import { createCart } from './cart.js';
 
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -10,6 +11,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const english = {};
 $$('[data-t]').forEach((e) => (english[e.dataset.t] = e.textContent));
 $$('[data-t-label]').forEach((e) => (english[e.dataset.tLabel] = e.getAttribute('aria-label')));
+$$('[data-t-alt]').forEach((e) => (english[e.dataset.tAlt] = e.alt));
 english.title = document.title;
 let lang = 'en', flavour = 'classic', count = 4, filling = 'mixed';
 const words = () => (lang === 'ar' ? ar : { ...english, ...en });
@@ -19,14 +21,15 @@ function setLanguage(next) {
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.title = w.title;
   $$('[data-t]').forEach((e) => (e.textContent = w[e.dataset.t]));
   $$('[data-t-label]').forEach((e) => e.setAttribute('aria-label', w[e.dataset.tLabel]));
+  $$('[data-t-alt]').forEach((e) => (e.alt = w[e.dataset.tAlt]));
   $$('[data-price]').forEach((e) => (e.textContent = w.money(+e.dataset.price)));
   $$('[data-num]').forEach((e) => (e.textContent = w.num(+e.dataset.num)));
   $$('[data-store]').forEach((e) => (e.href = `https://cinnabon.store/${lang}/`));
   const b = $('#lang'); b.textContent = lang === 'ar' ? 'English' : 'عربي'; b.lang = lang === 'ar' ? 'en' : 'ar';
-  writeFlavour(); writeBox();
+  writeFlavour(); writeBox(); cart.draw();
   if (bakery) { bakery.rtl = lang === 'ar'; measure(); }
 }
-const writeFlavour = () => ($('#flavourNote').textContent = words()[`${flavour}D`]);
+const writeFlavour = () => { $('#flavourNote').textContent = words()[`${flavour}D`]; $('#flavourPrice').textContent = words().money(FLAVOURS[flavour].price); };
 const writeBox = () => { const [p, was] = PACKS[filling][count], w = words(); $('#total').textContent = w.money(p); $('#saving').textContent = w.save(w.money(was - p), w.money(was)); };
 
 /* ---------- the scroll story: one state per moment, blended between moments ---------- */
@@ -55,13 +58,15 @@ const TIMELINE = [
   ['flavours', 1, { dist: 6.3, pitch: 0.7, sx: -0.22, mob: 1.72, my: -0.235, steam: 0.4, ground: 'flavour' }],
   ['sizes', 0, { rx: -1.95, sizes: 1, dist: 10.7, pitch: 0.52, mob: 1.85, my: 0.07, sy: 0.02, ground: CREAM }],
   ['sizes', 1, { rx: -1.95, sizes: 1, dist: 10.7, pitch: 0.46, mob: 1.85, my: 0.07, sy: 0.02, ground: CREAM }],
-  ['drinks', 0, { rx: -1.35, rz: -0.5, size: 0.8, cups: 1, cx: 0, ty: 1, dist: 9.8, pitch: 0.36, sx: -0.235, mob: 2.2, my: -0.285, steam: 0, ground: NAVY }],
-  ['drinks', 1, { rx: -1.35, rz: -0.5, size: 0.8, cups: 1, cx: 0, ty: 1, dist: 9.8, pitch: 0.32, sx: -0.235, mob: 2.2, my: -0.285, ground: NAVY }],
+  ['drinks', 0, { rx: -1.35, rz: -0.5, size: 0.8, cups: 1, cx: 0, ty: 1, dist: 9.8, pitch: 0.36, sx: -0.235, mob: 2.45, my: -0.27, steam: 0, ground: NAVY }],
+  ['drinks', 1, { rx: -1.35, rz: -0.5, size: 0.8, cups: 1, cx: 0, ty: 1, dist: 9.8, pitch: 0.32, sx: -0.235, mob: 2.45, my: -0.27, ground: NAVY }],
   ['box', 0, { rx: -9, size: 0.8, box: 1, dist: 10, pitch: 0.68, ty: 0.55, sx: 0.215, mob: 2.45, my: -0.335, ground: TEAL }],
   ['box', 1, { rx: -9, size: 0.8, box: 1, dist: 10, pitch: 0.74, ty: 0.55, sx: 0.215, mob: 2.45, my: -0.335, ground: TEAL }],
 ].map(([el, at, s]) => ({ el, at, s: { ...rest, ...s } }));
 const STEPS = [0.06, 0.24, 0.44, 0.73, 0.94], EDGES = [0.135, 0.325, 0.585, 0.8];
 
+// while the cart is open the stage shows the visitor's own box
+const CART = { ...rest, rx: -9, size: 0.8, box: 1, dist: 11, pitch: 0.7, ty: 0.45, sx: -0.2, mob: 3.1, my: -0.345, sizes: 0 };
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const lum = (c) => (0.2126 * (c[0] / 255) ** 2.2 + 0.7152 * (c[1] / 255) ** 2.2 + 0.0722 * (c[2] / 255) ** 2.2);
 let marks = [], flavourGround = rgb(TEAL), bakery = null, scenes = {};
@@ -103,17 +108,21 @@ function tick(now) {
   const y = window.scrollY; shown = still.matches ? y : shown + (y - shown) * (1 - Math.exp(-9 * dt)); if (Math.abs(y - shown) < 0.4) shown = y;
   const target = rgb(FLAVOURS[flavour].ground); let moving = tick.y !== y; tick.y = y;
   flavourGround = flavourGround.map((v, i) => { const n = still.matches ? target[i] : v + (target[i] - v) * (1 - Math.exp(-5 * dt)); if (Math.abs(n - target[i]) > 0.5) moving = true; return n; });
-  root.classList.toggle('past', y > scenes.box.top + scenes.box.run + innerHeight * 0.06);
+  const ph = photos.getBoundingClientRect(); root.classList.toggle('on-photos', !cart.open && ph.top < 40 && ph.bottom > 40);
+  root.classList.toggle('past', !cart.open && y > scenes.box.top + scenes.box.run + innerHeight * 0.06);
   // the footer covers the stage; nothing to draw under it
-  if (y > scenes.box.top + scenes.box.run + window.innerHeight * 0.98) return;
+  if (!cart.open && !cartMix && y > scenes.box.top + scenes.box.run + window.innerHeight * 0.98) return;
   bakery.awake -= dt; if (still.matches && !moving && bakery.awake < 0) return;
   render(dt);
   // step the resolution down if the device cannot keep up
   if (++frames > 40 && !tick.done) { slow = slow * 0.95 + dt * 0.05; if (frames % 45 === 0 && slow > 0.027 && bakery.dpr > 0.8) { bakery.dpr = Math.max(0.8, bakery.dpr * 0.8); bakery.resize(); slow = 0.016; } }
 }
+let cartMix = 0; const photos = $('#photos');
 function render(dt) {
   const s = stateAt(shown), f = scenes.flavours, vh = window.innerHeight;
   bakery.flavour = shown > f.top - vh * 0.6 && shown < f.top + f.run + vh * 0.45 ? flavour : 'classic';
+  cartMix = still.matches ? +cart.open : cartMix + ((cart.open ? 1 : 0) - cartMix) * (1 - Math.exp(-6 * dt)); if (cartMix < 0.002) cartMix = 0;
+  if (cartMix) { const g = rgb(CART.ground); for (const k of NUM) s[k] += (CART[k] - s[k]) * cartMix; s.g = s.g.map((v, i) => v + (g[i] - v) * cartMix); }
   paint(s); if (bakery.portrait && s.sizes > 0) { s.rx += s.sizes * (1.95 + (bakery.rtl ? 0.74 : -0.74)); s.rz -= s.sizes * 2.6; s.pitch += s.sizes * 0.36; }
   bakery.frame(s, dt, still.matches); labels(s);
   const m = scenes.make, p = (shown - m.top) / m.run, n = p < EDGES[0] ? 0 : p < EDGES[1] ? 1 : p < EDGES[2] ? 2 : p < EDGES[3] ? 3 : 4;
@@ -133,9 +142,27 @@ $('#drinks').addEventListener('change', (e) => bakery?.drink(e.target.value, sti
 $('#box').addEventListener('change', (e) => { if (e.target.name === 'count') count = +e.target.value; else filling = e.target.value; writeBox(); bakery?.setBox(count, filling, still.matches); });
 $('#lang').addEventListener('click', () => { const n = lang === 'ar' ? 'en' : 'ar'; setLanguage(n); const u = new URL(location.href); if (n === 'ar') u.searchParams.set('lang', 'ar'); else u.searchParams.delete('lang'); history.replaceState(null, '', u); });
 
+/* ---------- cart ---------- */
+const restoreBox = () => { if (!bakery) return; bakery.lidTo = 1; bakery.setBox(count, filling, still.matches); };
+const cart = createCart({
+  words, still, lang: () => lang,
+  onOpen: () => bakery?.kick(),
+  onClose: () => { restoreBox(); bakery?.kick(); },
+  onChange: (list) => { if (bakery && cart.open) bakery.setBox(list.length <= 2 && list.length ? 2 : list.length <= 4 ? 4 : 6, list.slice(0, 6), still.matches); },
+  onPacked: (label) => { if (bakery) { bakery.setLabel(label); bakery.lidTo = 0; } },
+  onReset: () => { if (bakery) bakery.lidTo = 1; },
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-add]'); if (!b) return; const what = b.dataset.add;
+  const id = what === 'flavour' ? `roll:${flavour}` : what === 'box' ? `box:${count}:${filling}` : what === 'hot' || what === 'cold' ? `drink:${$(`[name=${what}]:checked`).value}` : what;
+  cart.add(id, b); if (bakery && what === 'flavour') { bakery.spinV = 5; bakery.kick(); }
+});
+// photographs come from free photo libraries; if one cannot load, its place closes up
+$$('.photos img').forEach((i) => { const gone = () => { if (i.closest('.ph-rolls')) { i.removeAttribute('srcset'); i.onerror = null; i.src = './still.jpg'; } else i.closest('figure').hidden = true; }; i.onerror = gone; if (i.complete && !i.naturalWidth && i.currentSrc) gone(); });
+
 // drag anywhere that is not a control to turn the roll
 let grab = null;
-addEventListener('pointerdown', (e) => { if (!bakery || e.button || e.target.closest('a,button,input,label,p,h1,h2,h3,.foot')) return; grab = { x: e.clientX, t: performance.now() }; root.classList.add('grabbing'); });
+addEventListener('pointerdown', (e) => { if (!bakery || e.button || e.target.closest('a,button,input,label,p,h1,h2,h3,.foot,.photos,dialog')) return; grab = { x: e.clientX, t: performance.now() }; root.classList.add('grabbing'); });
 addEventListener('pointermove', (e) => { if (!grab) return; const d = e.clientX - grab.x, now = performance.now(), dt = Math.max(8, now - grab.t) / 1000; bakery.spin += d * 0.008; bakery.spinV = clamp((d * 0.008) / dt, -7, 7); grab = { x: e.clientX, t: now }; bakery.kick(); });
 const drop = () => { grab = null; root.classList.remove('grabbing'); };
 addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
@@ -152,5 +179,5 @@ if (bakery) {
   measure(); document.fonts?.ready.then(measure);
   if (want === 'ar') setLanguage('ar');
   shown = scrollY; render(0.016); requestAnimationFrame(tick);
-  if (import.meta.env.DEV) window.lab = { bakery, at: (y, dt = 0.016) => { tick.done = true; scrollTo(0, y); shown = y; for (let i = 0; i < 2; i++) render(dt); }, scenes: () => scenes };
+  if (import.meta.env.DEV) window.lab = { bakery, at: (y, dt = 0.016) => { tick.done = true; scrollTo(0, y); shown = y; for (let i = 0; i < 2; i++) render(dt); }, scenes: () => scenes, cart };
 } else if (want === 'ar') setLanguage('ar');

@@ -27,6 +27,7 @@
     <a href="#box" data-t="navBox">Boxes</a>
   </nav>
   <button type="button" class="lang" id="lang" lang="ar">عربي</button>
+  <button type="button" class="cart-btn" id="cartOpen" aria-haspopup="dialog"><span data-t="cart">Cart</span> <span class="n" id="cartCount">0</span></button>
 </header>
 
 <main id="top">
@@ -38,7 +39,7 @@
         <p class="lede" data-t="lede">Scroll to roll the dough, bake it and pour the frosting.</p>
         <div class="actions">
           <a class="btn primary" href="#make" data-t="start">Start rolling</a>
-          <a class="btn ghost" data-store href="https://cinnabon.store/en/" data-t="order">Order from the store</a>
+          <a class="btn ghost" href="#box" data-t="fillBox">Fill a box</a>
         </div>
       </div>
     </div>
@@ -75,6 +76,7 @@
           <label><input type="radio" name="flavour" value="chocopecan"><span class="name" data-t="chocopecan">Choco-Pecanbon</span><span class="price" data-price="189">189 EGP</span></label>
         </div>
         <p class="note" id="flavourNote" aria-live="polite" data-t="classicD">Makara® cinnamon inside, cream cheese frosting on top.</p>
+        <button type="button" class="btn primary add" data-add="flavour"><span data-t="add">Add to cart</span> <span class="price" id="flavourPrice">139 EGP</span></button>
       </div>
     </div>
   </section>
@@ -83,10 +85,23 @@
     <div class="pin">
       <h2 data-t="sizeH">One bite or the whole roll</h2>
       <ul class="size-list" id="sizeList">
-        <li><h3 data-t="classic">Cinnabon</h3><p><span data-t="size0">The full roll</span> <b class="price" data-price="139">139 EGP</b></p></li>
-        <li><h3 data-t="minibon">Minibon</h3><p><span data-t="size1">A smaller roll</span> <b class="price" data-price="99">99 EGP</b></p></li>
-        <li><h3 data-t="bonbites">BonBites</h3><p><span data-t="size2">Four small bons</span> <b class="price" data-price="95">95 EGP</b></p></li>
+        <li><h3 data-t="classic">Cinnabon</h3><p><span data-t="size0">The full roll</span> <b class="price" data-price="139">139 EGP</b></p><button type="button" class="btn ghost small" data-add="roll:classic" data-t="add">Add to cart</button></li>
+        <li><h3 data-t="minibon">Minibon</h3><p><span data-t="size1">A smaller roll</span> <b class="price" data-price="99">99 EGP</b></p><button type="button" class="btn ghost small" data-add="mini:classic" data-t="add">Add to cart</button></li>
+        <li><h3 data-t="bonbites">BonBites</h3><p><span data-t="size2">Four small bons</span> <b class="price" data-price="95">95 EGP</b></p><button type="button" class="btn ghost small" data-add="bites:classic" data-t="add">Add to cart</button></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="photos" id="photos" aria-labelledby="photoH">
+    <div class="photo-grid">
+      <div class="photo-copy">
+        <h2 id="photoH" data-t="photoH">Out of a real oven</h2>
+        <p data-t="photoP">Flour on the table, icing still sliding, coffee poured. This is what the 3D is copying.</p>
+      </div>
+      <figure class="ph-rolls"><img src="https://pd.w.org/2026/06/9456a28f4cc856eb3.08038855-1536x1024.jpg" srcset="https://pd.w.org/2026/06/9456a28f4cc856eb3.08038855-768x512.jpg 768w, https://pd.w.org/2026/06/9456a28f4cc856eb3.08038855-1536x1024.jpg 1536w, https://pd.w.org/2026/06/9456a28f4cc856eb3.08038855-2048x1365.jpg 2048w" sizes="(max-width: 52rem) 100vw, 64vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Freshly baked cinnamon rolls with creamy icing on a cooling rack" data-t-alt="altRolls"><figcaption data-t="capRolls">Iced and cooling on the rack</figcaption></figure>
+      <figure class="ph-dough"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Baker_woman%27s_hands_kneading_bread_dough.jpg/1280px-Baker_woman%27s_hands_kneading_bread_dough.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Baker_woman%27s_hands_kneading_bread_dough.jpg/960px-Baker_woman%27s_hands_kneading_bread_dough.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Baker_woman%27s_hands_kneading_bread_dough.jpg/1280px-Baker_woman%27s_hands_kneading_bread_dough.jpg 1280w" sizes="(max-width: 52rem) 100vw, 42vw" width="1280" height="855" loading="lazy" decoding="async" alt="Hands kneading dough on a floured table" data-t-alt="altDough"><figcaption data-t="capDough">Dough, worked by hand</figcaption></figure>
+      <figure class="ph-latte"><img src="https://pd.w.org/2026/02/896698dfefa9bed69.34548142-768x1024.jpg" srcset="https://pd.w.org/2026/02/896698dfefa9bed69.34548142-768x1024.jpg 768w, https://pd.w.org/2026/02/896698dfefa9bed69.34548142-1152x1536.jpg 1152w" sizes="(max-width: 52rem) 50vw, 25vw" width="768" height="1024" loading="lazy" decoding="async" alt="A latte with leaf art and a dusting of cinnamon, seen from above" data-t-alt="altLatte"><figcaption data-t="capLatte">Latte with cinnamon</figcaption></figure>
+      <figure class="ph-iced"><img src="https://pd.w.org/2026/01/843696866ce2eafa2.08782363-768x1024.jpeg" srcset="https://pd.w.org/2026/01/843696866ce2eafa2.08782363-768x1024.jpeg 768w, https://pd.w.org/2026/01/843696866ce2eafa2.08782363-1152x1536.jpeg 1152w" sizes="(max-width: 52rem) 50vw, 25vw" width="768" height="1024" loading="lazy" decoding="async" alt="A glass of iced latte with layers of coffee and milk" data-t-alt="altIced"><figcaption data-t="capIced">Iced latte</figcaption></figure>
     </div>
   </section>
 
@@ -110,6 +125,7 @@
             <label><input type="radio" name="cold" value="icedchoc"><span class="name" data-t="icedchoc">Signature Iced Chocolate</span><span class="price" data-price="100">100 EGP</span></label>
           </fieldset>
         </div>
+        <div class="actions"><button type="button" class="btn primary" data-add="hot" data-t="addHot">Add the hot one</button><button type="button" class="btn ghost" data-add="cold" data-t="addCold">Add the iced one</button></div>
       </div>
     </div>
   </section>
@@ -132,7 +148,7 @@
           <label><input type="radio" name="fill" value="chocopecan"><span data-t="chocopecan">Choco-Pecanbon</span></label>
         </fieldset>
         <div class="total" aria-live="polite"><strong id="total">499 EGP</strong><span id="saving">127 EGP less than 626 EGP for the rolls one by one</span></div>
-        <a class="btn primary" data-packs href="https://cinnabon.store/en/4-value-packs" data-t="orderBox">Order on cinnabon.store</a>
+        <button type="button" class="btn primary add" data-add="box" data-t="addBox">Add this box to the cart</button>
       </div>
     </div>
   </section>
@@ -149,9 +165,15 @@
       <li><a href="https://www.instagram.com/cinnabon.egypt/">Instagram</a></li>
       <li><a href="https://www.facebook.com/cinnabon.egypt.official">Facebook</a></li>
     </ul>
-    <p class="legal" data-t="legal">This is an unofficial design concept. It is not made or endorsed by Cinnabon, and no orders are taken here. Names and prices come from cinnabon.store, read on 24 December 2026, and may have changed.</p>
+    <p class="legal" data-t="legal">This is an unofficial design concept. It is not made or endorsed by Cinnabon, and no real orders are taken here: the checkout is a demo. Names and prices come from cinnabon.store, read on 24 December 2026, and may have changed.</p>
+    <p class="legal" data-credits><span data-t="credits">Photographs are stock pictures, not Cinnabon’s own:</span> <a href="https://wordpress.org/photos/photo/9456a28f4c/">Jackson Monichan</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg">Shixart1985</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, Wikimedia Commons, cropped), <a href="https://wordpress.org/photos/photo/896698dfef/">Alina Kakshapati</a> (CC0), <a href="https://wordpress.org/photos/photo/843696866c/">Manjil Aryal</a> (CC0).</p>
   </div>
 </footer>
+
+<dialog class="cart" id="cart" aria-labelledby="cartTitle">
+  <div class="cart-in" id="cartBody"></div>
+</dialog>
+<p class="sr" id="say" role="status"></p>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

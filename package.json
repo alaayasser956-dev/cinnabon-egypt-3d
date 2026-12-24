@@ -1,0 +1,19 @@
+{
+  "name": "cinnabon-egypt-3d",
+  "version": "1.0.0",
+  "description": "Unofficial 3D website concept for Cinnabon Egypt",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/alexandria": "^5.3.1",
+    "@fontsource/lalezar": "^5.3.1",
+    "three": "^0.188.0",
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "type": "module"
+}

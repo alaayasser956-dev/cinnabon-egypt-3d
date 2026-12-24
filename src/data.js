@@ -41,3 +41,18 @@ export const DRINKS = {
 export const MINI = { classic: 99 }, BITES = { classic: 95 };
 // from cinnabon.store/en/content/1-delivery, read on 24 December 2026
 export const DELIVERY = 58, AREAS = ['cairo', 'giza', 'october', 'maadi', 'alex', 'mansoura', 'portsaid'];
+
+// Cinnabon Egypt's own product pictures, as linked from cinnabon.store on 24 December 2026
+const PHOTOS = {
+  'roll:classic': '408 cinnabon-classic-roll', 'roll:choco': '409 chocobon', 'roll:caramel': '380 caramel-roll', 'roll:pecan': '388 caramel-pecanbon-roll', 'roll:chocopecan': '386 choco-pecanbon',
+  'mini:classic': '407 minibon-classic', 'bites:classic': '32 classic-bites-4-pcs',
+  'box:2:classic': '73 cinnabon-classic-2pk', 'box:4:classic': '72 cinnabon-classic-4pk', 'box:6:classic': '121 cinnabon-classic-6pk',
+  'box:2:choco': '71 cinnabon-chocobon-2pk', 'box:4:choco': '70 cinnabon-chocobon-4pk', 'box:6:choco': '120 cinnabon-chocobon-6pk',
+  'box:2:caramel': '139 cinnabon-classic-2pk', 'box:4:caramel': '141 cinnabon-classic-4pk', 'box:6:caramel': '123 cinnabon-caramel-6pk',
+  'box:2:pecan': '69 cinnabon-caramel-pecanbon-2pk', 'box:4:pecan': '68 cinnabon-caramel-pecanbon-4pk', 'box:6:pecan': '119 cinnabon-caramel-pecanbon-6pk',
+  'box:2:chocopecan': '131 cinnabon-caramel-pecanbon-2pk', 'box:4:chocopecan': '133 cinnabon-caramel-pecanbon-4pk', 'box:6:chocopecan': '122 cinnabon-choco-pecanbon-6pk',
+  'box:2:mixed': '410 cinnabon-combo-pack-4pk', 'box:4:mixed': '67 cinnabon-combo-pack-4pk', 'box:6:mixed': '125 combo-nuts-6pk',
+  'drink:hotchoc': '366 signature-hot-chocolate', 'drink:makara': '359 makara-latte', 'drink:rolllatte': '368 cinnamon-roll-latte', 'drink:mocha': '364 mocha', 'drink:americano': '361 americano',
+  'drink:chcaramel': '462 chillatta-caramel-banana', 'drink:chstraw': '356 chillatta-strawberry', 'drink:chcapp': '42 chillattas-cappuccino', 'drink:chcookies': '357 chillatta-cookies-cream', 'drink:icedchoc': '358 signature-iced-chocolate',
+};
+export const photo = (id) => { const [n, slug] = PHOTOS[id].split(' '); return `https://cinnabon.store/${n}-home_default/${slug}.jpg`; };

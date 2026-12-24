@@ -1,4 +1,4 @@
-import { FLAVOURS, PACKS, MIXED, DRINKS, MINI, BITES, DELIVERY, AREAS } from './data.js';
+import { FLAVOURS, PACKS, MIXED, DRINKS, MINI, BITES, DELIVERY, AREAS, photo } from './data.js';
 
 /*
   The cart and a demo checkout. Lines are kept in localStorage under their id:
@@ -56,7 +56,7 @@ export function createCart({ words, still, lang, onOpen, onClose, onChange, onPa
       if (!ids.length) return [head(w.cartH), el('p', {}, w.empty), btn(w.browse, 'primary', () => { close(); document.querySelector('a[href="#flavours"]').click(); })];
       return [head(w.cartH, 1),
         el('ul', { class: 'lines' }, ...ids.map((id) => el('li', {},
-          el('img', { src: thumb(id), alt: '', width: '72', height: '72' }),
+          el('img', { src: photo(id), alt: '', width: '72', height: '72', onerror: (e) => { if (!e.target.dataset.own) { e.target.dataset.own = '1'; e.target.src = thumb(id); } } }),
           el('div', { class: 'what' }, el('b', {}, label(id)), el('span', { class: 'price' }, money(price(id) * lines[id]))),
           el('div', { class: 'qty' },
             el('button', { type: 'button', 'data-k': `${id}-`, 'aria-label': `${lines[id] > 1 ? w.less : w.remove}: ${label(id)}`, onclick: () => step(id, -1) }, lines[id] > 1 ? '−' : '×'),

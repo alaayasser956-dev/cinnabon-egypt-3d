@@ -157,8 +157,11 @@ document.addEventListener('click', (e) => {
   const id = what === 'flavour' ? `roll:${flavour}` : what === 'box' ? `box:${count}:${filling}` : what === 'hot' || what === 'cold' ? `drink:${$(`[name=${what}]:checked`).value}` : what;
   cart.add(id, b); if (bakery && what === 'flavour') { bakery.spinV = 5; bakery.kick(); }
 });
-// photographs come from free photo libraries; if one cannot load, its place closes up
-$$('.photos img').forEach((i) => { const gone = () => { if (i.closest('.ph-rolls')) { i.removeAttribute('srcset'); i.onerror = null; i.src = './still.jpg'; } else i.closest('figure').hidden = true; }; i.onerror = gone; if (i.complete && !i.naturalWidth && i.currentSrc) gone(); });
+// the pictures load from cinnabon.store; try the smaller file, then close up the place of one that cannot load
+$$('.photos img').forEach((i) => {
+  const gone = () => { if (i.dataset.small) { i.src = i.dataset.small; delete i.dataset.small; return; } i.closest('figure').hidden = true; photos.hidden = !$$('.photos figure:not([hidden])').length; measure(); };
+  i.onerror = gone; if (i.complete && !i.naturalWidth && i.currentSrc) gone();
+});
 
 // drag anywhere that is not a control to turn the roll
 let grab = null;
